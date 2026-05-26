@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply font-body bg-ink-50 text-ink-900;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-brand-500 text-white font-body font-medium text-sm rounded-xl 
+           hover:bg-brand-600 active:scale-95 transition-all duration-150;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-white text-ink-800 font-body font-medium text-sm rounded-xl 
+           border border-ink-200 hover:border-ink-400 hover:bg-ink-50 active:scale-95 transition-all duration-150;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-ink-100 overflow-hidden;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium font-body;
+  }
+
+  .platform-amazon  { @apply bg-amber-50 text-amber-800 border border-amber-200; }
+  .platform-flipkart { @apply bg-blue-50 text-blue-800 border border-blue-200; }
+  .platform-snapdeal { @apply bg-red-50 text-red-800 border border-red-200; }
+
+  .input-base {
+    @apply w-full px-4 py-2.5 bg-white border border-ink-200 rounded-xl font-body text-sm text-ink-900
+           placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  .section-heading {
+    @apply font-display text-2xl font-700 text-ink-900 tracking-tight;
+  }
+
+  .price-tag {
+    @apply font-display font-700 text-ink-900;
+  }
+
+  .discount-badge {
+    @apply badge bg-green-50 text-green-800 border border-green-200;
+  }
+}
+
+@layer utilities {
+  .font-700 { font-weight: 700; }
+  .font-800 { font-weight: 800; }
+
+  .text-balance { text-wrap: balance; }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
